@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>NIO Theater Mode</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <style>
+        /* 强制黑底，隐藏滚动条 */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+        }
+        /* iframe 铺满全屏，模拟原生体验 */
+        #app-frame {
+            width: 100vw;
+            height: 100vh;
+            border: none;
+            display: block;
+            /* 关键：允许全屏和自动播放权限 */
+            allow: "fullscreen; autoplay; encrypted-media; gyroscope; accelerometer";
+        }
+    </style>
+</head>
+<body>
+    <iframe id="app-frame" 
+            src="https://gooole.tk" 
+            allowfullscreen 
+            scrolling="yes">
+    </iframe>
+
+    <script>
+        // 自动全屏脚本：尝试在加载时请求全屏（部分车机需要手动点击）
+        document.addEventListener('click', function() {
+            var docElm = document.documentElement;
+            if (docElm.requestFullscreen) {
+                docElm.requestFullscreen();
+            } else if (docElm.mozRequestFullScreen) {
+                docElm.mozRequestFullScreen();
+            } else if (docElm.webkitRequestFullScreen) {
+                docElm.webkitRequestFullScreen();
+            }
+        });
+    </script>
+</body>
+</html>
